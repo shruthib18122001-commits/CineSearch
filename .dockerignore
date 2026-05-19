@@ -1,0 +1,6 @@
+.env
+.env.*
+cloudrun.env
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ static_url('css/styles.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Landing header with branding, search, and validation message. -->
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="{{ static_url('img/clapperboard-logo.svg') }}" alt="">
+        </span>
+        <div class="brand__copy">
+          <h1 class="brand__title">Movie Explorer</h1>
+          <p class="brand__subtitle">Discover movies and watch trailers</p>
+        </div>
+      </div>
+
+      <form class="search-form" id="searchForm" novalidate>
+        <div class="search-field" id="searchBox">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search for a movie (e.g., Avatar, Inception, Avengers)"
+            autocomplete="off"
+            aria-label="Search for a movie"
+          >
+        </div>
+        <button class="search-btn" id="searchBtn" type="submit">Search</button>
+      </form>
+
+      <p class="search-error" id="searchError">Please enter a search term</p>
+    </header>
+
+    <main class="content">
+      <!-- Shared loading state shown during search and detail requests. -->
+      <div class="loading" id="loading" aria-live="polite">
+        <div class="loading__spinner" aria-hidden="true"></div>
+        <p>Loading movie data...</p>
+      </div>
+
+      <!-- Results view with a responsive movie grid and no-results fallback. -->
+      <section class="results-section" id="resultsSection" aria-labelledby="resultsTitle">
+        <h2 class="section-title" id="resultsTitle">Search Results</h2>
+        <div class="movies-grid" id="moviesGrid" role="list"></div>
+        <div class="no-results" id="noResults">
+          <p>No movies found. Try a different search term.</p>
+        </div>
+      </section>
+
+      <!-- Movie detail view with artwork, metadata, cast, and embedded trailer. -->
+      <section class="detail-view" id="detailView" aria-labelledby="detailTitle">
+        <button class="back-btn" id="backBtn" type="button">&larr; Back to Results</button>
+
+        <div class="detail-backdrop">
+          <img class="detail-backdrop__image" id="backdropImg" src="" alt="">
+          <div class="detail-backdrop__empty" id="backdropFallback">No backdrop available</div>
+        </div>
+
+        <div class="detail-layout">
+          <aside class="detail-sidebar">
+            <div class="detail-poster">
+              <img class="detail-poster__image" id="detailPoster" src="" alt="">
+              <div class="detail-poster__empty" id="detailPosterFallback">No Poster Available</div>
+            </div>
+          </aside>
+
+          <div class="detail-content">
+            <h2 class="detail-title" id="detailTitle"></h2>
+            <p class="detail-tagline" id="detailTagline"></p>
+
+            <div class="detail-pills">
+              <span class="detail-pill detail-pill--rating" id="detailRating"></span>
+              <span class="detail-pill" id="detailRuntime"></span>
+              <div class="genre-pills" id="detailGenresList"></div>
+            </div>
+
+            <section class="detail-section">
+              <h3>Overview</h3>
+              <p class="detail-overview" id="detailOverview"></p>
+            </section>
+
+            <section class="detail-section">
+              <h3>Top Cast</h3>
+              <div class="cast-list" id="castList"></div>
+            </section>
+
+            <section class="detail-section">
+              <h3>Trailer</h3>
+              <div class="trailer-wrap">
+                <iframe
+                  id="trailerFrame"
+                  class="trailer-frame"
+                  src=""
+                  title="Movie trailer"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+                <div class="no-trailer" id="noTrailer">
+                  <p>Trailer not available.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ static_url('js/app.js') }}"></script>
+</body>
+</html>
